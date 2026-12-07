@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Perizinan santri blok 04</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2 id="sidebarNamaAplikasi">PERIZINAN SANTRI BLOK 04</h2>
+            <p id="sidebarNamaPesantren">Administrasi Pesantren</p>
+        </div>
+
+        <nav>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="data-santri.html">Data Santri</a>
+            <a href="izin-pulang.html">Izin Pulang</a>
+            <a href="kedatangan.html">Kedatangan</a>
+            <a href="riwayat-izin.html">Riwayat Izin</a>
+            <a href="log-aktivitas.html">Log Aktivitas</a>
+            <a href="rekap-bulanan.html">Rekap Bulanan</a>
+            <a href="manajemen-pengguna.html" id="menuManajemenPengguna">Manajemen Pengguna</a>
+            <a href="pengaturan.html">Pengaturan</a>
+        </nav>
+
+        <button id="logoutButton">Keluar</button>
+    </div>
+    
+    <button id="sidebarOverlay" class="sidebar-overlay" aria-label="Tutup menu"></button>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button id="toggleSidebar" class="toggle-sidebar">☰</button>
+                <h2>Dashboard</h2>
+            </div>
+
+            <div class="admin-info">
+                <strong id="namaAdmin">Admin</strong>
+                <span id="roleAdmin">Administrator</span>
+            </div>
+
+        </header>
+
+        <section class="welcome">
+            <h2>Selamat Datang, Admin!</h2>
+            <p>Kelola perizinan santri dengan mudah dan terstruktur.</p>
+        </section>
+
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon icon-santri">♙</div>
+                    <span class="stat-label">Total Santri</span>
+                </div>
+                <h2 id="totalSantri">0</h2>
+                <p class="stat-description">Jumlah seluruh santri terdaftar</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon icon-izin">▤</div>
+                    <span class="stat-label">Izin Bulan Ini</span>
+                </div>
+                <h2 id="totalIzin">0</h2>
+                <p class="stat-description">Total perizinan bulan berjalan</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon icon-kembali">✓</div>
+                    <span class="stat-label">Sudah Kembali</span>
+                </div>
+                <h2 id="sudahKembali">0</h2>
+                <p class="stat-description">Santri yang telah kembali</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon icon-belum">◷</div>
+                    <span class="stat-label">Belum Kembali</span>
+                </div>
+                <h2 id="belumKembali">0</h2>
+                <p class="stat-description">Santri yang masih izin</p>
+            </div>
+
+        </section>
+
+
+
+        <section class="quick-actions">
+
+            <div class="section-heading">
+                <h3>Akses Cepat</h3>
+                <p>Pilih aktivitas yang ingin dilakukan.</p>
+            </div>
+
+            <div class="quick-actions-grid">
+
+                <a href="data-santri.html" class="quick-action-card">
+                    <span class="quick-action-icon">＋</span>
+                    <strong>Tambah Santri</strong>
+                    <small>Kelola data santri</small>
+                </a>
+
+                <a href="izin-pulang.html" class="quick-action-card">
+                    <span class="quick-action-icon">↗</span>
+                    <strong>Buat Perizinan</strong>
+                    <small>Catat izin santri</small>
+                </a>
+
+                <a href="kedatangan.html" class="quick-action-card">
+                    <span class="quick-action-icon">✓</span>
+                    <strong>Konfirmasi Kedatangan</strong>
+                    <small>Catat santri kembali</small>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <section class="chart-section">
+
+            <div class="chart-heading">
+                <div>
+                    <h3>Statistik Perizinan</h3>
+                    <p>Ringkasan jumlah izin selama satu tahun.</p>
+                </div>
+
+                <select id="pilihTahunGrafik" class="chart-year">
+                </select>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="grafikPerizinan"></canvas>
+            </div>
+
+        </section>
+
+
+        <section class="activity">
+            <h3>Aktivitas Perizinan Terbaru</h3>
+
+            <div id="aktivitasTerbaru">
+                <p>Memuat data aktivitas...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/log-aktivitas.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/identitas-aplikasi.js"></script>
+
+</body>
+
+</html>

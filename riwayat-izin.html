@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Izin - Perizinan santri blok 04</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/perizinan.css">
+</head>
+
+<body class="sidebar-toggle-page">
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-header">
+                <h2 id="sidebarNamaAplikasi">PERIZINAN SANTRI BLOK 04</h2>
+                <p id="sidebarNamaPesantren">Administrasi Pesantren</p>
+            </div>
+
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="data-santri.html">Data Santri</a>
+                <a href="izin-pulang.html">Izin Pulang</a>
+                <a href="kedatangan.html">Kedatangan</a>
+                <a href="riwayat-izin.html" class="active">Riwayat Izin</a>
+                <a href="log-aktivitas.html">Log Aktivitas</a>
+                <a href="rekap-bulanan.html">Rekap Bulanan</a>
+                <a href="manajemen-pengguna.html" id="menuManajemenPengguna">Manajemen Pengguna</a>
+                <a href="pengaturan.html">Pengaturan</a>
+            </nav>
+
+            <button id="logoutButton">Keluar</button>
+        </aside>
+
+        <button id="sidebarOverlay" class="sidebar-overlay" aria-label="Tutup menu"></button>
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+                    <button id="toggleSidebar" class="toggle-sidebar">☰</button>
+                    <h2>Riwayat Perizinan</h2>
+                </div>
+
+                <div class="admin-info">
+                    <strong id="namaAdmin">Admin</strong>
+                    <span id="roleAdmin">Administrator</span>
+                </div>
+
+            </header>
+
+            <section class="content">
+
+                <div class="page-heading">
+                    <h1>Riwayat Izin Santri</h1>
+                    <p>Seluruh catatan perizinan santri.</p>
+                </div>
+
+                <div class="izin-card">
+
+                    <h3>Daftar Riwayat Izin</h3>
+
+                    <div class="filter-riwayat">
+
+                        <input type="text" id="cariRiwayat" placeholder="Cari nama atau NIS santri...">
+
+                        <select id="filterStatus">
+                            <option value="">Semua Status</option>
+                            <option value="belum_kembali">Belum Kembali</option>
+                            <option value="sudah_kembali">Sudah Kembali</option>
+                        </select>
+
+                    </div>
+
+                    <div id="tabelRiwayat">
+                        <p>Memuat riwayat izin...</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/riwayat.js"></script>
+    <script src="js/identitas-aplikasi.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekap Bulanan - Perizinan santri blok 04</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/rekap.css">
+</head>
+
+<body class="sidebar-toggle-page">
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-header">
+                <h2 id="sidebarNamaAplikasi">PERIZINAN SANTRI BLOK 04</h2>
+                <p id="sidebarNamaPesantren">Administrasi Pesantren</p>
+            </div>
+
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="data-santri.html">Data Santri</a>
+                <a href="izin-pulang.html">Izin Pulang</a>
+                <a href="kedatangan.html">Kedatangan</a>
+                <a href="riwayat-izin.html">Riwayat Izin</a>
+                <a href="log-aktivitas.html">Log Aktivitas</a>
+                <a href="rekap-bulanan.html" class="active">Rekap Bulanan</a>
+                <a href="manajemen-pengguna.html" id="menuManajemenPengguna">Manajemen Pengguna</a>
+                <a href="pengaturan.html">Pengaturan</a>
+            </nav>
+
+            <button id="logoutButton">Keluar</button>
+        </aside>
+
+        <button id="sidebarOverlay" class="sidebar-overlay" aria-label="Tutup menu"></button>
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+                    <button id="toggleSidebar" class="toggle-sidebar">☰</button>
+                    <h2>Rekap Bulanan</h2>
+                </div>
+
+                <div class="admin-info">
+                    <strong id="namaAdmin">Admin</strong>
+                    <span id="roleAdmin">Administrator</span>
+                </div>
+
+            </header>
+
+            <section class="content">
+
+                <div class="page-heading">
+                    <h1>Laporan Perizinan Bulanan</h1>
+                    <p>Rekapitulasi seluruh izin santri.</p>
+                </div>
+
+                <!-- Filter Bulan dan Tahun -->
+                <div class="rekap-card">
+
+                    <h3>Filter Laporan</h3>
+
+                    <div class="filter-rekap">
+
+                        <div class="form-group">
+                            <label for="bulan">Pilih Bulan</label>
+                            <select id="bulan">
+                                <option value="1">Januari</option>
+                                <option value="2">Februari</option>
+                                <option value="3">Maret</option>
+                                <option value="4">April</option>
+                                <option value="5">Mei</option>
+                                <option value="6">Juni</option>
+                                <option value="7">Juli</option>
+                                <option value="8">Agustus</option>
+                                <option value="9">September</option>
+                                <option value="10">Oktober</option>
+                                <option value="11">November</option>
+                                <option value="12">Desember</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tahun">Pilih Tahun</label>
+                            <input type="number" id="tahun" min="2020" max="2100">
+                        </div>
+
+                        <button type="button" id="tampilkanRekap">
+                            Tampilkan Rekap
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Statistik -->
+                <div class="statistik-rekap">
+
+                    <div class="statistik-box">
+                        <h4>Total Transaksi</h4>
+                        <h2 id="totalTransaksi">0</h2>
+                    </div>
+
+                    <div class="statistik-box">
+                        <h4>Sudah Kembali</h4>
+                        <h2 id="totalSudah">0</h2>
+                    </div>
+
+                    <div class="statistik-box">
+                        <h4>Belum Kembali</h4>
+                        <h2 id="totalBelum">0</h2>
+                    </div>
+
+                </div>
+
+                <!-- Laporan -->
+                <div class="rekap-card">
+
+                    <h3 id="judulRekap">Laporan Bulanan</h3>
+
+                    <div class="aksi-rekap">
+                        <button type="button" id="cetakRekap">
+                            Cetak Laporan
+                        </button>
+
+                        <button type="button" id="excelRekap">
+                            Export Excel
+                        </button>
+
+                        <button type="button" id="pdfRekap">
+                            Export PDF
+                        </button>
+                    </div>
+
+                    <h4>1. Santri Sudah Kembali</h4>
+                    <div id="daftarSudah">
+                        <p>Belum ada data.</p>
+                    </div>
+
+                    <h4>2. Santri Belum Kembali</h4>
+                    <div id="daftarBelum">
+                        <p>Belum ada data.</p>
+                    </div>
+
+                    <h4>3. Seluruh Perizinan</h4>
+                    <div id="daftarSemua">
+                        <p>Belum ada data.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Library Excel -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+    <!-- Library PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
+
+    <script src="js/supabase.js"></script>
+    <script src="js/rekap.js"></script>
+    <script src="js/identitas-aplikasi.js"></script>
+
+</body>
+
+</html>

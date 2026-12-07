@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Izin Pulang - Izin Tracker</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/perizinan.css">
+</head>
+
+<body class="sidebar-toggle-page">
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-header">
+                <h2 id="sidebarNamaAplikasi">PERIZINAN SANTRI BLOK 04</h2>
+                <p id="sidebarNamaPesantren">Administrasi Pesantren</p>
+            </div>
+
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="data-santri.html">Data Santri</a>
+                <a href="izin-pulang.html" class="active">Izin Pulang</a>
+                <a href="kedatangan.html">Kedatangan</a>
+                <a href="riwayat-izin.html">Riwayat Izin</a>
+                <a href="log-aktivitas.html">Log Aktivitas</a>
+                <a href="rekap-bulanan.html">Rekap Bulanan</a>
+                <a href="manajemen-pengguna.html" id="menuManajemenPengguna">Manajemen Pengguna</a>
+                <a href="pengaturan.html">Pengaturan</a>
+            </nav>
+
+            <button id="logoutButton">Keluar</button>
+        </aside>
+
+        <button id="sidebarOverlay" class="sidebar-overlay" aria-label="Tutup menu"></button>
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+                    <button id="toggleSidebar" class="toggle-sidebar">☰</button>
+                    <h2>Izin Pulang</h2>
+                </div>
+
+                <div class="admin-info">
+                    <strong id="namaAdmin">Admin</strong>
+                    <span id="roleAdmin">Administrator</span>
+                </div>
+
+            </header>
+
+            <section class="content">
+
+                <div class="page-heading">
+                    <h1>Input Izin Pulang</h1>
+                    <p>Catat perizinan pulang santri.</p>
+                </div>
+
+                <div class="izin-card">
+
+                    <h3>Formulir Perizinan</h3>
+
+                    <form id="izinForm">
+
+                        <div class="form-group">
+                            <label>Nama atau NIS Santri</label>
+
+                            <input type="text" id="cariSantri" placeholder="Ketik nama atau NIS santri..."
+                                autocomplete="off" required>
+
+                            <input type="hidden" id="santriId">
+
+                            <div id="hasilPencarianSantri"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Tanggal Pulang</label>
+                            <input type="date" id="tanggalPulang" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Tanggal Kembali</label>
+                            <input type="date" id="tanggalKembali" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Durasi Izin</label>
+                            <input type="text" id="durasiIzin" placeholder="Durasi dihitung otomatis" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Tujuan Pulang</label>
+                            <input type="text" id="tujuan" placeholder="Contoh: Rumah" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Alasan Izin</label>
+                            <textarea id="alasan" placeholder="Masukkan alasan izin..." rows="4"></textarea>
+                        </div>
+
+                        <button type="submit" id="simpanIzin">
+                            Simpan Izin
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/log-aktivitas.js"></script>
+    <script src="js/perizinan.js"></script>
+    <script src="js/identitas-aplikasi.js"></script>
+
+</body>
+
+</html>

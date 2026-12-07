@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kedatangan - Izin Tracker</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/perizinan.css">
+</head>
+
+<body class="sidebar-toggle-page">
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-header">
+                <h2 id="sidebarNamaAplikasi">PERIZINAN SANTRI BLOK 04</h2>
+                <p id="sidebarNamaPesantren">Administrasi Pesantren</p>
+            </div>
+
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="data-santri.html">Data Santri</a>
+                <a href="izin-pulang.html">Izin Pulang</a>
+                <a href="kedatangan.html" class="active">Kedatangan</a>
+                <a href="riwayat-izin.html">Riwayat Izin</a>
+                <a href="log-aktivitas.html">Log Aktivitas</a>
+                <a href="rekap-bulanan.html">Rekap Bulanan</a>
+                <a href="manajemen-pengguna.html" id="menuManajemenPengguna">Manajemen Pengguna</a>
+                <a href="pengaturan.html">Pengaturan</a>
+            </nav>
+
+            <button id="logoutButton">Keluar</button>
+        </aside>
+
+        <button id="sidebarOverlay" class="sidebar-overlay" aria-label="Tutup menu"></button>
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+                    <button id="toggleSidebar" class="toggle-sidebar">☰</button>
+                    <h2>Kedatangan Santri</h2>
+                </div>
+
+                <div class="admin-info">
+                    <strong id="namaAdmin">Admin</strong>
+                    <span id="roleAdmin">Administrator</span>
+                </div>
+
+            </header>
+
+            <section class="content">
+
+                <div class="page-heading">
+                    <h1>Konfirmasi Kedatangan</h1>
+                    <p>Catat santri yang telah kembali ke pesantren.</p>
+                </div>
+
+                <div class="izin-card">
+
+                    <h3>Daftar Santri Belum Kembali</h3>
+
+                    <div id="daftarKedatangan">
+                        <p>Memuat data izin...</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/log-aktivitas.js"></script>
+    <script src="js/kedatangan.js"></script>
+    <script src="js/identitas-aplikasi.js"></script>
+
+</body>
+
+</html>

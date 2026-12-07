@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan - Perizinan Santri</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2 id="sidebarNamaAplikasi">PERIZINAN SANTRI BLOK 04</h2>
+            <p id="sidebarNamaPesantren">Administrasi Pesantren</p>
+        </div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="data-santri.html">Data Santri</a>
+            <a href="izin-pulang.html">Izin Pulang</a>
+            <a href="kedatangan.html">Kedatangan</a>
+            <a href="riwayat-izin.html">Riwayat Izin</a>
+            <a href="log-aktivitas.html">Log Aktivitas</a>
+            <a href="rekap-bulanan.html">Rekap Bulanan</a>
+            <a href="manajemen-pengguna.html" id="menuManajemenPengguna">
+                Manajemen Pengguna
+            </a>
+            <a href="pengaturan.html" class="active">Pengaturan</a>
+        </nav>
+
+        <button id="logoutButton">Keluar</button>
+    </div>
+
+    <button id="sidebarOverlay" class="sidebar-overlay" aria-label="Tutup menu"></button>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button id="toggleSidebar" class="toggle-sidebar">☰</button>
+                <h2>Pengaturan</h2>
+            </div>
+
+            <div class="admin-info">
+                <strong id="namaAdmin">Admin</strong>
+                <span id="roleAdmin">Administrator</span>
+            </div>
+
+        </header>
+
+
+
+        <section class="welcome">
+            <h2>Pengaturan Aplikasi</h2>
+            <p>Kelola identitas dan informasi aplikasi Perizinan Santri.</p>
+        </section>
+
+        <section class="pengaturan-container">
+
+            <!-- IDENTITAS APLIKASI -->
+            <div class="pengaturan-card">
+                <h3>Identitas Aplikasi</h3>
+                <p>Atur nama aplikasi dan identitas pesantren.</p>
+
+                <div class="pengaturan-form-group">
+                    <label for="namaAplikasi">Nama Aplikasi</label>
+                    <input type="text" id="namaAplikasi" placeholder="Masukkan nama aplikasi">
+                </div>
+
+                <div class="pengaturan-form-group">
+                    <label for="namaPesantren">Nama Pesantren</label>
+                    <input type="text" id="namaPesantren" placeholder="Masukkan nama pesantren">
+                </div>
+
+                <button class="pengaturan-button" id="simpanIdentitas">
+                    Simpan Pengaturan
+                </button>
+            </div>
+
+            <!-- INFORMASI AKUN -->
+            <div class="pengaturan-card">
+                <h3>Informasi Akun</h3>
+                <p>Informasi administrator yang sedang login.</p>
+
+                <div class="pengaturan-form-group">
+                    <label>Nama Pengguna</label>
+                    <input type="text" id="infoNamaAdmin" readonly>
+                </div>
+
+                <div class="pengaturan-form-group">
+                    <label>Hak Akses</label>
+                    <input type="text" value="Administrator" readonly>
+                </div>
+            </div>
+
+            <!-- INFORMASI SISTEM -->
+            <div class="pengaturan-card">
+                <h3>Informasi Sistem</h3>
+                <p>Informasi dasar aplikasi yang sedang digunakan.</p>
+
+                <div class="pengaturan-form-group">
+                    <label>Versi Aplikasi</label>
+                    <input type="text" value="1.0.0" readonly>
+                </div>
+
+                <div class="pengaturan-form-group">
+                    <label>Status Sistem</label>
+                    <input type="text" value="Aktif" readonly>
+                </div>
+            </div>
+
+        </section>
+
+
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/pengaturan.js"></script>
+    <script src="js/identitas-aplikasi.js"></script>
+</body>
+
+</html>
